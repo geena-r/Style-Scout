@@ -14,8 +14,8 @@ A visual search MVP for fashion tops. Upload an outfit screenshot, crop the garm
 - **Frontend:** HTML5 Canvas + JavaScript
 - **Backend:** Flask / FastAPI (Python)
 - **Embeddings:** FashionCLIP (PyPI)
-- **Vector Search:** FAISS (cosine similarity)
-- **Data:** H&M Kaggle catalog (105,542 articles)
+- **Vector Search:** FAISS 
+- **Data:** H&M Kaggle catalog 
 
 ## Setup
 See [docs/SETUP.md](docs/SETUP.md) for install instructions.
