@@ -24,3 +24,8 @@ data/images/
 Thumbs.db
 .vscode/
 .idea/
+
+
+# IDE
+.vscode/
+.idea/
