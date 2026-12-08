@@ -9,8 +9,7 @@ __pycache__/
 .env
 .env.*
 
-# Large data / model / index files (keep full datasets out of Git)
-*.csv
+# Large data / model / index files 
 *.parquet
 *.faiss
 *.pt
