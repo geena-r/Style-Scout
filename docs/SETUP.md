@@ -40,6 +40,8 @@ A black or white text window will pop up.
 
 ## Step 4: Install the Libraries
 The project needs specific Python libraries (like Flask and FAISS) to run. 
-1. In your Terminal window, type this exactly, then press Enter:
+- **On Mac:** In your Terminal window, type this exactly, then press Enter:
    ```bash
    pip3 install -r requirements.txt
+- **On Windows:*** In Command Prompt type this, then press Enter:
+   pip install -r requirements.txt 
