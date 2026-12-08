@@ -1,6 +1,6 @@
 # Style Scout
 
-A visual search MVP for fashion tops. Upload an outfit screenshot, crop the garment, and get the top 5 visually similar items from the H&M catalog — all under $40.
+A visual search MVP (Minimum Viable Product) for fashion tops. Upload an outfit screenshot, crop the garment, and get the top 5 visually similar items from the H&M catalog — all under $40.
 
 ## Team
 | Name | Role |
