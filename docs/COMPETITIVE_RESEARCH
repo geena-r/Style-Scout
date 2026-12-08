@@ -1,0 +1,17 @@
+# Competitive Research
+
+## Competitor Chart
+| Product | Search Type | Category Scope | Budget Filter | Monetization |
+|---|---|---|---|---|
+| Google Lens | Visual | Cross-category | No | Ads |
+| Pinterest Visual Search | Visual | Cross-category | No | Ads |
+| ASOS Style Match | Visual | Fashion (ASOS only) | Sort only | Retail margin |
+| Amazon StyleSnap | Visual | Fashion (Amazon only) | Yes | Retail margin |
+| Syte / ViSenze | B2B API | Fashion | Configurable | Enterprise license |
+
+## Gap Analysis: Why Style Scout is Different
+1. **Category focus:** Generalist tools can return cross-category recommendations. We have scoped to tops only.
+2. **Budget alignment:** No major visual search tool filters by a specific budget ex. ("under $40").
+3. **Catalog control:** We use a single pre-indexed, open catalog (H&M Kaggle). 
+4. **Free and local:** The MVP runs entirely on open-source tools with no cloud costs.
+5. **Honest benchmark:** We report a single top-5 accuracy metric on 100 real screenshots.
