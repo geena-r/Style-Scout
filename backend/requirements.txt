@@ -1,0 +1,7 @@
+flask
+fashion-clip
+faiss-cpu
+pandas
+pillow
+numpy
+torch
