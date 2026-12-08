@@ -13,5 +13,5 @@
 1. **Category focus:** Generalist tools can return cross-category recommendations. We have scoped to tops only.
 2. **Budget alignment:** No major visual search tool filters by a specific budget ex. ("under $40").
 3. **Catalog control:** We use a single pre-indexed, open catalog (H&M Kaggle). 
-4. **Free and local:** The MVP runs entirely on open-source tools with no cloud costs.
-5. **Honest benchmark:** We report a single top-5 accuracy metric on 100 real screenshots.
+4. **Zero cloud costs:** Built entirely on local, open-source tools.
+5. **Transparent evaluation:** Evaluated using a single top-5 accuracy score across 100 real-world screenshots.
