@@ -1,24 +1,11 @@
-# Style Scout
+# Style Scout: (Nyshea)
 
-A visual search MVP for fashion tops. Upload an outfit screenshot, crop the garment, and get the top 5 visually similar items from the H&M catalog — all under $40.
+- outputs/tops.index: FAISS IndexFlatIP with 35,586 tops
+- outputs/embeddings.npy: (35586, 512), normalized
+- outputs/article_ids.npy: row i here = row i in the index
+- outputs/tops_with_images.csv: item details and image paths
+- outputs/prices.csv: estimated prices (318 tops have none)
 
-## Team
-| Name | Role |
-|---|---|
-| Nyshea | Lead Data Engineer |
-| Selenia | Lead Backend Developer |
-| Valeria | Lead Frontend Developer |
-| Tageena | Developer & Research Lead |
-
-## Tech Stack
-- **Frontend:** HTML5 Canvas + JavaScript
-- **Backend:** Flask / FastAPI (Python)
-- **Embeddings:** FashionCLIP (PyPI)
-- **Vector Search:** FAISS 
-- **Data:** H&M Kaggle catalog 
-
-## Setup
-See [docs/SETUP.md](docs/SETUP.md) for install instructions.
-
-## Proposal
-[CTRLFREAKS Project Proposal (Revised).pdf](CTRLFREAKS%20Project%20Proposal%20(Revised).pdf)
+Model: patrickjohncyh/fashion-clip, loaded with transformers.
+Normalize query vectors before searching.
+Put the Kaggle images folder at data/images/.
