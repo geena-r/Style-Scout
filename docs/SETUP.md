@@ -44,4 +44,5 @@ The project needs specific Python libraries (like Flask and FAISS) to run.
    ```bash
    pip3 install -r requirements.txt
 - **On Windows:*** In Command Prompt type this, then press Enter:
+  ```bash
    pip install -r requirements.txt 
