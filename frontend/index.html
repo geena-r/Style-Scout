@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Scout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1 class="wordmark">Style Scout</h1>
+    <p class="tagline">Upload an outfit, outline the top you love, and see five similar ones from H&amp;M, all under $40.</p>
+  </header>
+
+  <main>
+    <section class="studio" aria-labelledby="studio-title">
+      <h2 id="studio-title" class="visually-hidden">Outline a top</h2>
+
+      <div id="dropzone" class="dropzone">
+        <div>
+          <p class="dz-title">Drop an outfit photo here</p>
+          <p class="dz-hint">or click to browse. JPG, PNG or WebP.</p>
+        </div>
+        <input id="file" type="file" accept="image/*" aria-label="Choose an outfit photo">
+      </div>
+
+      <div id="stage" class="stage" hidden>
+        <canvas id="canvas" aria-label="Outfit photo. Drag to outline the top."></canvas>
+      </div>
+
+      <div class="controls">
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <button id="reset" class="btn" type="button" hidden>Choose another photo</button>
+        <button id="search" class="btn btn-primary" type="button" disabled>Find similar tops</button>
+      </div>
+    </section>
+
+    <section id="results" class="lookbook" hidden aria-labelledby="results-title">
+      <h2 id="results-title">Your matches</h2>
+      <ol id="grid" class="grid"></ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
