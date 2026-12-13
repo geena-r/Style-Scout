@@ -28,3 +28,13 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Generated search outputs
+outputs/
+*.npy
+
+# Temporary test files
+invalid.txt
+
+# Personal dependency experiments
+backend/requirementsedit-sel.txt

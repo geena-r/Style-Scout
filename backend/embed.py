@@ -5,12 +5,10 @@ import torch
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
-# Usage: python indexing/embed.py 1000   (test run)
-#        python indexing/embed.py        (full run)
 LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else None
 BATCH = 32
 
-df = pd.read_csv("outputs/tops_with_images.csv")
+df = pd.read_csv("data/tops_with_images.csv")
 if LIMIT:
     df = df.head(LIMIT)
 
@@ -48,7 +46,15 @@ for start in range(0, len(df), BATCH):
         print(f"{start + len(chunk)} / {len(df)}")
 
 vecs = np.vstack(all_vecs).astype("float32")
-suffix = f"_{LIMIT}" if LIMIT else ""
+if not all_vecs:
+    raise RuntimeError("No images were successfully processed.")
+
+vecs = np.vstack(all_vecs).astype("float32")
+
+suffix = "_full" if LIMIT is None else f"_{LIMIT}"
+
 np.save(f"outputs/embeddings{suffix}.npy", vecs)
 np.save(f"outputs/article_ids{suffix}.npy", np.array(kept_ids))
-print("Saved", vecs.shape)
+
+print("Saved embeddings:", vecs.shape)
+print("Saved article IDs:", len(kept_ids))
