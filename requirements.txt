@@ -5,3 +5,7 @@ pandas
 pillow
 numpy
 torch
+transformers
+matplotlib
+pyarrow
+python-dotenv
