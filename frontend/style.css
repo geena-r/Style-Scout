@@ -1,0 +1,96 @@
+:root {
+  --chalk: #F6F3F7;
+  --ink: #22192E;
+  --blush: #F2C9D3;
+  --hibiscus: #C8244F;
+  --mist: #E4DDE8;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --ui: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--ui);
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Masthead: the oversized wordmark is the one loud thing on the page */
+.masthead { padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 0; }
+.wordmark {
+  margin: 0;
+  font: italic 400 clamp(3.5rem, 14vw, 10rem)/0.88 var(--display);
+  letter-spacing: -0.03em;
+}
+.tagline { max-width: 34rem; margin: 1.5rem 0 0; font-size: 1.125rem; }
+
+main { padding: clamp(1.25rem, 5vw, 4rem); }
+
+/* Studio */
+.studio { display: grid; gap: 1.25rem; max-width: 62rem; }
+
+.dropzone {
+  position: relative;
+  display: grid; place-items: center; text-align: center;
+  min-height: 22rem; padding: 2rem;
+  background: var(--blush);
+  border: 1px solid var(--ink);
+  transition: background 0.2s;
+}
+.dropzone:hover { background: #EDB3C2; }
+.dropzone:focus-within { outline: 3px solid var(--hibiscus); outline-offset: 3px; }
+.dropzone input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+.dz-title { margin: 0; font: italic 400 clamp(1.75rem, 4vw, 2.5rem)/1.1 var(--display); }
+.dz-hint { margin: 0.75rem 0 0; }
+
+.stage { justify-self: start; max-width: 100%; background: var(--mist); line-height: 0; }
+.stage canvas {
+  display: block; max-width: 100%; height: auto;
+  touch-action: none; cursor: crosshair;
+}
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.status { flex: 1 1 16rem; margin: 0; min-height: 1.5em; }
+.status.is-error { color: var(--hibiscus); }
+
+.btn {
+  font: 500 1rem var(--ui); letter-spacing: 0.02em;
+  padding: 0.85rem 1.6rem; border-radius: 999px;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-primary { background: var(--ink); color: var(--chalk); }
+.btn:hover:not(:disabled) { background: var(--hibiscus); border-color: var(--hibiscus); color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:focus-visible { outline: 3px solid var(--hibiscus); outline-offset: 3px; }
+
+/* Lookbook results */
+.lookbook { margin-top: clamp(3rem, 8vw, 6rem); }
+.lookbook h2 { margin: 0 0 2rem; font: italic 400 clamp(2rem, 5vw, 3.5rem)/1 var(--display); }
+
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(5, 1fr);
+}
+.item img {
+  display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  background: var(--blush);
+}
+.item h3 { margin: 0.75rem 0 0.25rem; font: 400 1.15rem/1.25 var(--display); }
+.meta { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.95rem; }
+.price { font-weight: 500; }
+.match { color: var(--hibiscus); }
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } .dropzone { min-height: 16rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
