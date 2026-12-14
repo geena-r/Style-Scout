@@ -16,6 +16,7 @@ from transformers import CLIPModel, CLIPProcessor
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUTS = ROOT / "outputs"
 DATA = ROOT / "data"
+print(f"DEBUG: Looking for files in {OUTPUTS} and {DATA}")
 
 app = Flask(__name__)
 
