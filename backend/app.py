@@ -154,11 +154,11 @@ def file_too_large(error):
 
 @app.route("/", methods=["GET"])
 def home():
-    return jsonify({
-        "message": "Style Scout API is running!",
-        "indexed_products": index.ntotal,
-        "cached_embeddings": len(embedding_cache)
-    })
+    return send_from_directory(ROOT / "frontend", "index.html")
+
+@app.route("/<path:filename>", methods=["GET"])
+def serve_frontend(filename):
+    return send_from_directory(ROOT / "frontend", filename)
 
 @app.route("/images/<path:filename>", methods=["GET"])
 def serve_image(filename):
