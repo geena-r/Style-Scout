@@ -190,8 +190,10 @@ searchBtn.addEventListener("click", async () => {
     renderResults(data.results || []);
   } catch (err) {
     console.error(err);
-    setStatus("We couldn't reach the search. Pleae Check that the server is running and try again!", true);
-  } finally {
+    setStatus(err instanceof TypeError
+      ? "We couldn't reach the search. Please check that the server is running and try again!"
+      : err.message, true);
+} finally {
     searchBtn.textContent = "Find similar tops";
     updateButton();
   }
