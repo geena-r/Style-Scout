@@ -212,7 +212,7 @@ function renderResults(items) {
     li.className = "item";
 
     const pic = document.createElement("img");
-    pic.src = it.image_url;
+    pic.src = /^(https?:|data:)/.test(it.image_url) ? it.image_url : API_BASE + it.image_url;
     pic.alt = it.title;
     pic.loading = "lazy";
     pic.onerror = () => { pic.onerror = null; pic.src = swatch("#E4DDE8"); };
