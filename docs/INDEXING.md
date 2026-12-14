@@ -1,4 +1,4 @@
-# Style Scout: (Nyshea)
+# Style Scout: 
 
 - outputs/tops.index: FAISS IndexFlatIP with 35,586 tops
 - outputs/embeddings.npy: (35586, 512), normalized
