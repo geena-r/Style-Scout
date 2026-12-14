@@ -41,7 +41,7 @@ article_ids = np.load(
     OUTPUTS / "article_ids_full.npy"
 ).astype(str)
 
-catalog = pd.read_csv(DATA / "tops_with_images.csv")
+catalog = pd.read_csv(DATA / "final_tops_catalog.csv")
 
 catalog["article_id"] = catalog["article_id"].astype(str)
 
