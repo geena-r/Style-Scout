@@ -1,6 +1,7 @@
 // ---- config -------------------------------------------------------------
-const API_URL = "/search";   
-const USE_MOCK = true;       // set to false once the backend done
+const API_BASE = "http://127.0.0.1:5001";
+const API_URL = `${API_BASE}/search`;
+const USE_MOCK = false;
 const MIN_CROP = 24;         // smallest outline
 const MAX_UPLOAD_SIDE = 1024; // downscale big crops before uploading
 
@@ -156,8 +157,9 @@ async function postSearch(blob) {
   const body = new FormData();
   body.append("image", blob, "crop.jpg");
   const res = await fetch(API_URL, { method: "POST", body });
-  if (!res.ok) throw new Error(`Server responded with ${res.status}`);
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Server responded with ${res.status}`);
+  return data;
 }
 
 // *****Fake data for now****
@@ -188,8 +190,10 @@ searchBtn.addEventListener("click", async () => {
     renderResults(data.results || []);
   } catch (err) {
     console.error(err);
-    setStatus("We couldn't reach the search. Pleae Check that the server is running and try again!", true);
-  } finally {
+    setStatus(err instanceof TypeError
+      ? "We couldn't reach the search. Please check that the server is running and try again!"
+      : err.message, true);
+} finally {
     searchBtn.textContent = "Find similar tops";
     updateButton();
   }
@@ -208,7 +212,7 @@ function renderResults(items) {
     li.className = "item";
 
     const pic = document.createElement("img");
-    pic.src = it.image_url;
+    pic.src = /^(https?:|data:)/.test(it.image_url) ? it.image_url : API_BASE + it.image_url;
     pic.alt = it.title;
     pic.loading = "lazy";
     pic.onerror = () => { pic.onerror = null; pic.src = swatch("#E4DDE8"); };
